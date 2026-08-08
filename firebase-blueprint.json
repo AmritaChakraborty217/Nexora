@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profiles",
+      "description": "User career intelligence profiles, target roles, and skill ratings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "targetCareer": { "type": "string" },
+        "careerReadiness": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "userSkills": {
+      "title": "User Skills",
+      "description": "Skill scores and gap evaluations per user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "skillName": { "type": "string" },
+        "currentLevel": { "type": "number" },
+        "targetLevel": { "type": "number" },
+        "category": { "type": "string" },
+        "priority": { "type": "string" }
+      },
+      "required": ["userId", "skillName"]
+    },
+    "simulations": {
+      "title": "What-If Simulations",
+      "description": "Saved simulation scenarios and readiness projections",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "scenarioName": { "type": "string" },
+        "projectedReadiness": { "type": "number" },
+        "activeParams": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId"]
+    }
+  }
+}
